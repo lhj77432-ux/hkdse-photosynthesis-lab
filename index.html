@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-HK" data-type="software"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f9f6"><meta name="page-type" content="software"><meta name="site-kind" content="software">
+<meta name="description" content="香港中學生物互動實驗。調整光、二氧化碳及溫度，在葉綠體剖面與曲線上追蹤碳固定和累積熱損傷。">
+<title>影響光合作用速率的因素｜葉肉細胞實驗室</title><style>
+:root{--paper:#f8f9f6;--ink:#202e29;--muted:#52645c;--line:#d5ddd6;--accent:#175c47;--pale:#e8efea;--plate:#f2f3ed;--ease:cubic-bezier(.18,.7,.24,1);color-scheme:light;font:16px/1.58 -apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;scrollbar-color:#9ea9a1 transparent;scrollbar-width:thin}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}body{margin:0}button,select,input{font:inherit}a{color:var(--accent);text-underline-offset:.2em}button,summary,label,input{touch-action:manipulation}button{color:var(--ink);cursor:pointer}button:disabled{color:#636c65;cursor:default;background:#eff1ed;border-color:transparent}button,summary,.seg label{transition:background-color .22s var(--ease),color .22s var(--ease),transform .22s var(--ease),box-shadow .22s var(--ease)}button:enabled:active,.seg label:active,summary:active{transform:scale(.98)}:focus-visible,input:focus-visible+span{outline:3px solid #21785e;outline-offset:3px}::selection{background:#c6decf;color:#183b2e}h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3,strong,b{font-weight:600}h2{font-size:1.35rem;line-height:1.3;letter-spacing:-.02em}h3{font-size:1.02rem}.wrap{width:min(1320px,calc(100% - 80px));margin:auto}.skip{position:absolute;z-index:10;left:8px;top:-72px;background:white;padding:10px}.skip:focus{top:8px}
+header{border-bottom:1px solid var(--line);background:#fbfcfa}.top{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;white-space:nowrap}.brand svg{width:32px;height:32px}.top nav{display:flex;gap:22px}.top nav a{display:grid;place-items:center;min-height:44px;text-decoration:none;font-size:14px;color:var(--muted)}.top nav a:hover{color:var(--accent);text-decoration:underline}.intro{padding:36px 0 24px}.intro h1{font-size:clamp(32px,3.4vw,52px);line-height:1.2;letter-spacing:-.04em;font-weight:550}.intro p{margin-top:10px;color:var(--muted);font-size:16px}
+.bench{display:grid;grid-template-columns:minmax(248px,292px) minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}.controls{padding:24px 22px;display:flex;flex-direction:column;border-right:1px solid var(--line)}.controlTop,.figureTop,.chartHead,.readingTitle{display:flex;align-items:center;justify-content:space-between;gap:12px}.state{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);white-space:nowrap}.state:before{content:'';width:7px;height:7px;border:1.5px solid currentColor;border-radius:50%}.state[data-on=true]{color:var(--accent)}.state[data-on=true]:before{background:currentColor}.sliders{margin:16px 0 12px}.control{padding:12px 0 10px}.nameRow,.ends{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.nameRow label{font-size:15px;font-weight:550}.nameRow output{font:550 20px/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--accent)}.ends{font-size:12px;color:var(--muted)}input[type=range]{display:block;width:100%;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;touch-action:pan-y;--pct:50%}input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--accent) var(--pct),#d7dfd9 var(--pct))}input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:#d7dfd9}input[type=range]::-moz-range-progress{height:4px;background:var(--accent)}input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:1px solid #799388;border-radius:50%;background:white;margin-top:-10px;box-shadow:0 2px 5px #26382d24;transition:transform .17s var(--ease)}input[type=range]::-moz-range-thumb{width:22px;height:22px;border:1px solid #799388;border-radius:50%;background:white}input[type=range]:active::-webkit-slider-thumb{transform:scale(1.09)}
+.actions{margin-top:auto;padding-top:12px;display:grid;grid-template-columns:1.25fr 1fr;gap:8px}button,.button{border:1px solid var(--line);border-radius:9px;background:white;min-height:44px;padding:8px 14px;font-size:14px;font-weight:550;line-height:1.35}button:enabled:hover{background:#eaf1ec}.primary{background:var(--accent);color:white;border-color:var(--accent)}.primary:enabled:hover{background:#114c3a}.reset{grid-column:1/-1;background:transparent;border:0;color:var(--muted)}.actions button svg{width:15px;height:15px;vertical-align:-2px;margin-right:6px}.specimen{min-width:0;display:flex;flex-direction:column}.figureTop{padding:18px 22px 0;background:var(--plate)}.figureTop span{font-size:13px;color:var(--muted)}.figureTop strong{font-size:16px}.stage{background:var(--plate);position:relative}.stage canvas{display:block;width:100%;height:clamp(250px,28vw,390px);touch-action:pan-y}.tools{display:flex;gap:3px}.tools button{height:44px;min-width:44px;padding:8px;background:transparent;border-color:transparent}.tools svg{width:20px;height:20px;vertical-align:middle}.plateKey{background:var(--plate);display:flex;flex-wrap:wrap;gap:4px 16px;padding:0 22px 14px;color:#45574c;font-size:12px}.plateKey span{display:inline-flex;align-items:center;gap:6px}.swatch{width:14px;height:3px;background:var(--swatch);border-radius:4px}.figNote{font-size:12px;color:var(--muted);padding:8px 22px;border-top:1px solid var(--line)}.numbers{border-top:1px solid var(--line);display:grid;grid-template-columns:1.1fr 1fr 1fr;margin-top:auto}.numbers div{padding:14px 20px}.numbers div+div{border-left:1px solid var(--line)}.numbers dt{color:var(--muted);font-size:13px}.numbers dd{font-size:clamp(23px,2.6vw,36px);line-height:1.35;letter-spacing:-.045em}.numbers div:first-child dd{color:var(--accent)}.numbers small{font-size:12px;letter-spacing:0;margin-left:4px;color:var(--muted)}
+.observation{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(265px,.8fr);gap:clamp(24px,3.4vw,56px);padding:32px 0;border-bottom:1px solid var(--line)}.chartHead{align-items:flex-start;flex-wrap:wrap}.seg{border:none;margin:0;padding:3px;display:flex;position:relative;border-radius:10px;background:#e7ebe6}.seg label{display:flex;position:relative;align-items:center;justify-content:center;min-height:40px;text-align:center;font-size:13px;white-space:nowrap;cursor:pointer}.seg input,.sr{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden;clip-path:inset(50%)}.seg span{display:grid;place-items:center;min-height:40px;padding:0 12px;border-radius:7px;color:#40534a}.seg input:checked+span{color:#123e2e;background:#fff;box-shadow:0 1px 4px #28352c26}.chart p,.mechanism p,.notes p{font-size:14px;line-height:1.7;color:var(--muted)}.chart p{margin-top:8px}.chart svg{display:block;width:100%;height:218px;margin-top:8px}.chart .summary{font-size:13px;margin:0;color:#43594e}.mechanism{border-left:1px solid var(--line);padding-left:28px}.mechanism h3{font-size:20px;color:var(--accent);margin:14px 0 6px}.mechanism .extra{margin-top:12px}.probe{margin-top:16px}.probe div{display:grid;grid-template-columns:86px minmax(45px,1fr) 38px;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:7px}.probe i{height:4px;background:#dce4dd;border-radius:4px;overflow:hidden}.probe b{display:block;height:100%;background:#4c806c;transform-origin:left}.probe em{font-style:normal;text-align:right}
+.inquiries{padding:32px 0}.sectionLead{color:var(--muted);margin:8px 0 18px;font-size:14px}details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;list-style:none;min-height:56px;display:flex;align-items:center;gap:12px;font-weight:550;padding:12px 2px}summary::-webkit-details-marker{display:none}summary:after{content:'';height:8px;width:8px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);margin-left:auto;margin-right:8px;transform:rotate(45deg)}details[open]>summary:after{transform:rotate(225deg)}.qnum{font:500 15px/1.2 ui-monospace,monospace;color:var(--accent)}.qbody{padding:0 16px 24px 36px;font-size:15px;max-width:970px}.qbody p{margin:8px 0;color:var(--muted)}.qbody fieldset{padding:0;border:none;margin:14px 0}.qbody legend{font-weight:550;margin-bottom:4px}.choice{display:flex;min-height:44px;align-items:center;gap:9px;cursor:pointer}.choice input{width:18px;height:18px;flex:0 0 auto;accent-color:var(--accent)}.choice:active{background:var(--pale)}.qbody button{margin:3px 5px 3px 0}.taskrow,.quizActions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}.evidence{font-size:14px;color:var(--muted);line-height:1.7;background:#eef2ed;border-radius:8px;padding:8px 12px;white-space:pre-line;overflow-wrap:anywhere}.evidence:empty,.quizFeedback:empty{display:none}.quizFeedback{margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-weight:500;white-space:pre-line;animation:arrive .23s var(--ease)}.quizFeedback[data-ok=true]{color:#15563f;background:#eaf2ea}.quizFeedback[data-ok=false]{color:#7b401b;background:#fbefdf}.notes{margin:4px 0 36px}.notes details{background:#f0f3ee;border:0;border-radius:12px;padding:0 16px}.notes ul{padding-left:22px;max-width:88ch;font-size:14px;line-height:1.8;margin-top:0}.notes li+li{margin-top:5px}.notes .inside{padding:0 4px 16px}.sources{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}.sources a{display:inline-flex;align-items:center;min-height:44px;font-size:13px}footer{border-top:1px solid var(--line);padding:16px 0;color:var(--muted);font-size:13px}@keyframes arrive{from{opacity:.35;transform:translateY(2px)}to{opacity:1;transform:none}}
+@media(max-width:920px){.wrap{width:calc(100% - 40px)}.bench{grid-template-columns:232px minmax(0,1fr)}.controls{padding:18px 16px}.observation{grid-template-columns:minmax(0,1.5fr) minmax(210px,1fr);gap:24px}.mechanism{padding-left:20px}.numbers div{padding:12px}.figureTop{padding:10px 14px 0}.intro{padding-top:26px}.seg span{padding:0 9px}}
+@media(max-width:680px){.wrap{width:calc(100% - 28px)}.top{min-height:52px}.brand{gap:8px;font-size:15px}.top nav{gap:14px}.top nav a{font-size:13px}.intro{padding:24px 0 18px}.intro h1{font-size:clamp(27px,6.9vw,40px)}.intro p{font-size:14px}.bench{display:flex;flex-direction:column}.controls{display:contents}.controlTop{order:2;padding:14px 16px 0}.sliders{order:3;margin:0;padding:0 16px}.actions{order:4;margin:0;padding:4px 16px 12px;grid-template-columns:1.15fr .9fr 1fr}.reset{grid-column:auto}.specimen{order:1}.control{padding:8px 0}.stage canvas{height:clamp(243px,58vw,320px)}.numbers{border-bottom:1px solid var(--line)}.numbers div{padding:10px 8px}.numbers dt{font-size:12px}.numbers small{display:inline-block}.figureTop span{display:none}.figNote,.plateKey{padding-left:12px;padding-right:12px}.observation{display:flex;flex-direction:column;gap:20px;padding:24px 0}.chartHead{gap:12px}.seg{width:100%}.seg label{flex:1;min-width:0}.seg span{width:100%;padding:0 4px;min-height:44px}.mechanism{border-left:none;border-top:1px solid var(--line);padding:18px 0 0}.mechanism h3{margin-top:8px}.qbody{padding-left:6px;padding-right:4px}.inquiries{padding:24px 0}.chart svg{height:205px}.tools button{min-width:44px}.actions button{padding:8px 4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:420px){.top{gap:6px}.brand{gap:5px;font-size:14px}.brand svg{width:26px;height:26px}.top nav{gap:9px}.top nav a{font-size:12px}}.seg label,.seg span{min-height:44px}.choice:has(input:checked){color:var(--accent)}.chart svg{overflow:visible}
+.deltas label{min-height:44px;display:inline-flex;align-items:center;gap:8px;margin-right:16px;margin-bottom:4px}.deltas input{width:7em;height:44px;border:1px solid #a6b3a9;border-radius:8px;padding:6px 10px;background:white;color:var(--ink);font-variant-numeric:tabular-nums}
+</style></head>
+<body><a class="skip" href="#experiment">跳至實驗控制</a>
+<header><div class="top wrap"><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9c0-2 4.2-4.3 9.5-5.1 4.7-.7 9.1.3 9.5 2.4.4 2.2-3.8 4.8-9 5.8-5.3 1-10 .1-10-3.1Z"/><path d="M3 12.3c.4 2.4 5.1 3 10.1 2s8.3-3 8.4-5.2M3.4 15.6c.6 2.4 5.3 3 10 2s7.9-3 8-5.1"/></svg>葉肉細胞實驗室</div><nav aria-label="頁內導覽"><a href="#experiment">實驗台</a><a href="#inquiries">探究題</a><a href="#model">模型說明</a></nav></div></header>
+<main class="wrap"><section class="intro"><h1>影響光合作用速率的因素</h1><p>改變一個條件，從葉綠體剖面與速率曲線找出限制碳固定的步驟。</p></section>
+<section class="bench" id="experiment" aria-label="葉綠體互動實驗台"><div class="controls">
+<div class="controlTop"><h2>實驗條件</h2><span class="state" id="status" role="status">待開始</span></div>
+<div class="sliders"><div class="control"><div class="nameRow"><label for="light">光強度</label><output id="vlight" for="light">42</output></div><input type="range" id="light" min="0" max="100" step="1" value="42" aria-describedby="dlight"><div class="ends" id="dlight"><span>黑暗 0</span><span>高光 100（相對值）</span></div></div><div class="control"><div class="nameRow"><label for="co2">二氧化碳濃度</label><output id="vco2" for="co2">72</output></div><input type="range" id="co2" min="0" max="100" step="1" value="72" aria-describedby="dco2"><div class="ends" id="dco2"><span>無 CO₂ 0</span><span>高濃度 100（相對值）</span></div></div><div class="control"><div class="nameRow"><label for="temp">溫度</label><output id="vtemp" for="temp">25 °C</output></div><input type="range" id="temp" min="0" max="50" step="1" value="25" aria-describedby="dtemp"><div class="ends" id="dtemp"><span>0 °C</span><span>50 °C</span></div></div></div>
+<div class="actions"><button id="start" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4 12 8-12 8z" fill="currentColor" stroke="none"/></svg><span>開始</span></button><button id="pause" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>暫停</button><button id="reset" class="reset"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>重置實驗</button></div></div>
+<figure class="specimen"><div class="figureTop"><div><strong>葉綠體剖面</strong> <span>／ 葉肉細胞</span></div><div class="tools" role="group" aria-label="觀察角度"><button id="rotL" aria-label="向左旋轉模型" title="向左旋轉"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M4 12h9c6 0 8-3 8-6"/></svg></button><button id="rotR" aria-label="向右旋轉模型" title="向右旋轉"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 7 5 5-5 5m4-5h-9c-6 0-8-3-8-6"/></svg></button></div></div>
+<div class="stage"><canvas id="cell" role="img" aria-label="三維剖面顯示葉綠體雙層膜、基粒、基質及酶構形；下方有同步機制說明。">葉綠體的雙層膜包圍基質，基粒由類囊體疊成。可從下方機制解說閱讀同步變化。</canvas></div>
+<div class="plateKey" aria-label="模型圖例"><span><i class="swatch" style="--swatch:#a57930"></i>入射光</span><span><i class="swatch" style="--swatch:#248578"></i>ATP／NADPH</span><span><i class="swatch" style="--swatch:#626e6b"></i>CO₂</span><span><i class="swatch" style="--swatch:#345771"></i>三碳糖磷酸</span></div>
+<figcaption class="figNote">藍色摺疊帶代表基質中的酶；受熱變性後逐步展開並轉褐。構形、粒子大小及數目均為教學示意。</figcaption>
+<dl class="numbers"><div><dt>相對光合速率</dt><dd><span id="rate">—</span><small>任意單位</small></dd></div><div><dt>仍具活性的酶</dt><dd><span id="active">100.0</span><small>%</small></dd></div><div><dt>實驗時間</dt><dd><span id="elapsed">0.0</span><small>秒</small></dd></div></dl></figure></section>
+<section class="observation" aria-label="圖表與機制"><div class="chart"><div class="chartHead"><h2>速率曲線</h2><fieldset class="seg" id="modes"><legend class="sr">選擇速率圖表</legend><label><input type="radio" name="mode" value="time" ><span>時間紀錄</span></label><label><input type="radio" name="mode" value="light" checked><span>光強度</span></label><label><input type="radio" name="mode" value="co2" ><span>CO₂</span></label><label><input type="radio" name="mode" value="temp" ><span>溫度</span></label></fieldset></div><p id="chartNote"></p><svg id="plot" role="img" aria-labelledby="plotTitle plotDesc"></svg><p class="summary" id="chartSummary"></p></div>
+<div class="mechanism"><h2>此刻的限制因素</h2><h3 id="mechanismTitle"></h3><p id="mechanismText"></p><p id="heatText" class="extra"></p><div class="probe" aria-label="兩個階段可支持的速率上限（任意單位）"><div><span>光反應供應</span><i><b id="barL"></b></i><em id="capL"></em></div><div><span>基質固碳能力</span><i><b id="barC"></b></i><em id="capC"></em></div></div></div></section>
+<section id="inquiries" class="inquiries"><h2>探究題</h2><p class="sectionLead">每組只改一個因素，再用自己的讀數作答。重置實驗可換入完整葉綠體，已記下的探究讀數會保留至重新載入頁面。</p><div id="questions"></div></section>
+<section class="notes" id="model"><details><summary>模型假設與生物學依據</summary><div class="inside"><ul>
+<li>示例為綠色植物葉肉細胞的葉綠體。葉綠素吸收光能，類囊體膜上的光反應利用水提供電子並釋出氧，形成 ATP 和 NADPH。基質中的卡爾文循環利用這兩者固定 CO₂，淨產物為三碳糖磷酸，可進一步合成糖。</li>
+<li>數字表示短時間的相對碳固定初始速率。模型比較光反應供應與基質固碳能力，取較小者。兩個因素同時不足時可共同限制。模型假設水分充足，略去呼吸、光呼吸、氣孔調節、水分脅迫及長時間產物累積抑制。</li>
+<li>完整酶系統的示例適溫為 25 °C。低溫可逆地減慢分子運動和酶促反應。高於適溫時，完整酶的即時效率逐步下降。高於 38 °C 且實驗運行時，另計隨時間累積的變性；50 °C 時仍活性比例每秒乘以約 0.905。在本模型內，回暖不能修復已變性的酶，重置會換入新的完整系統。</li>
+<li>全部曲線、飽和位置、最適溫度、門檻和損傷速度都是教學設定。真實反應視物種、生長環境、葉溫及暴露時間而異。畫面未模擬酶合成及修復，也未把光抑制或光系統受熱損傷獨立建模。</li>
+<li>時間紀錄保留本次運行的歷史。暫停時可移動滑桿預覽讀數；新的條件在繼續運行時寫入時間紀錄。切換至其他分頁會暫停。關係曲線逐點計算酶完整時的瞬時速率，其餘兩項條件維持當前設定。</li>
+</ul><p>課程與機制資料</p><div class="sources"><a href="https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/science-edu/Bio_C_and_A_Guide_updated_c_20151126.pdf" target="_blank" rel="noopener noreferrer">香港教育局 · 生物課程指引（頁 15）</a><a href="https://openstax.org/books/biology-2e/pages/8-3-using-light-energy-to-make-organic-molecules" target="_blank" rel="noopener noreferrer">OpenStax · 卡爾文循環</a><a href="https://pubmed.ncbi.nlm.nih.gov/11219585/" target="_blank" rel="noopener noreferrer">棉葉熱處理研究</a></div></div></details></section></main><footer><div class="wrap">香港中學文憑生物科 · 光合作用互動實驗</div></footer><noscript><p>請允許瀏覽器執行本頁內置的 JavaScript，便可調整條件及作答。</p></noscript><script>
+"use strict";
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const saturation=(x,k)=>1-Math.pow(1-clamp(x/k),2);
+function derive(s){
+  const {light,co2,temp,active}=s;
+  const thermal=temp<=25?.16+.84*(temp/25)**1.3:1-.62*((temp-25)/25)**1.4;
+  const lightCap=110*saturation(light,82), carbonSat=saturation(co2,80), carbonCap=100*thermal*active*carbonSat;
+  const rate=Math.min(lightCap,carbonCap);
+  return {thermal,lightCap,carbonCap,carbonSat,rate,lightFlux:lightCap/110};
+}
+function damageRate(temp){return .1*(Math.max(0,temp-38)/12)**2;}
+function advance(s,dt){
+  if(!s.running||dt<=0)return;
+  const before=derive(s);s.active*=Math.exp(-damageRate(s.temp)*dt);s.time+=dt;
+  const after=derive(s);
+  s.lightPhase+=dt*before.lightFlux*.75;
+  s.cyclePhase+=dt*(before.rate+after.rate)/200*.68;
+  s.thermalPhase+=dt*before.thermal*.52;
+}
+function explain(s,d){
+  const tie=Math.abs(d.lightCap-d.carbonCap)<.45;
+  let title,body;
+  if(!s.light&&!s.co2){title='光與 CO₂ 同時不足';body='沒有光反應供應 ATP 和 NADPH，基質也缺乏可固定的 CO₂。只加入其中一項，碳固定速率仍是零。';}
+  else if(!s.light){title='黑暗 · 光反應供應中斷';body='類囊體膜缺少光能，不能持續形成 ATP 和 NADPH。即使基質有 CO₂，本模型的卡爾文循環也停止淨固碳。';}
+  else if(!s.co2){title='CO₂ 限制 · 缺少固碳原料';body='光可抵達類囊體膜，基質卻缺少可固定的 CO₂，因此三碳糖磷酸的淨產生速率為零。';}
+  else if(d.lightCap<d.carbonCap-.45){title='光限制 · 能量供應較慢';body='類囊體膜供應 ATP 和 NADPH 的速度限制了卡爾文循環。保持其餘條件，增加光強度可提高速率，繼續加 CO₂ 的作用較小。';}
+  else if(s.temp<20 && d.carbonSat>.72){title='低溫 · 酶促反應減慢';body='分子運動較慢，活性酶每秒完成的反應較少。保持光與 CO₂ 充足，回到 25 °C 可提高這些酶的反應速度。';}
+  else if(s.temp>38){title='高溫 · 基質酶效率下降';body='目前溫度降低酶促固碳的即時效率。運行期間，高溫暴露還會逐步減少具活性的酶。可觀察基質中摺疊帶隨暴露時間展開。';}
+  else if(s.active<.99&&d.carbonSat>.86){title='熱損傷 · 可用的酶減少';body='留下的活性酶仍可固碳，但已展開的酶保持失活。在適溫和充足供應下，最高速率仍低於完整系統。';}
+  else if(tie&&d.carbonSat<.996){title='光與固碳能力接近';body='兩個階段能支持的速率相近。可逐次只提高光或 CO₂，利用曲線判斷哪一項調整能改變速率。';}
+  else if(d.carbonSat<.995){title='CO₂ 限制 · 固碳原料較少';body='類囊體膜可提供較多能量，但基質內可供固定的 CO₂ 較少。增加 CO₂ 會加快速率，直至酶的處理量或光反應供應成為上限。';}
+  else if(s.temp>28||s.temp<22){title='溫度限制 · 固碳能力下降';body='光與 CO₂ 供應充足，溫度限制了酶的即時效率。將溫度移近 25 °C，可觀察仍具活性的酶加快固碳。';}
+  else{title='適宜條件 · 飽和平台';body='光和 CO₂ 均能滿足目前需求。基質酶的處理能力已接近上限，繼續提高光或 CO₂ 的邊際效果很小。';}
+  let extra='';
+  if(s.temp>38)extra='超過模型的 38 °C 變性門檻。'+(s.running?'暴露時間正在累積。':'目前未運行，暴露時間已凍結。');
+  if(s.active<.9995)extra+=(extra?' ':'')+'目前有 '+((1-s.active)*100).toFixed(1)+'% 的酶已變性；降溫或增加 CO₂ 均不能使它們復原。';
+  if(!extra&&s.temp<15)extra='低溫只減慢此刻的分子運動與酶活動。在這個模型中，低溫本身不消耗活性酶。';
+  return [title,body,extra];
+}
+function createSpecimen(canvas) {
+ const ctx=canvas.getContext('2d'), plate=document.createElement('canvas');
+ if(!ctx)return ()=>{};
+ const back=plate.getContext('2d'),tau=2*Math.PI,sin=Math.sin,cos=Math.cos;
+ const grana=[[-43,-2,9.1,6],[-22,-14,7.1,5],[2,-13,8.1,6],[23,-12,7.6,5],[-18,10,9.2,7],[5,8,8.4,5]];
+ const enzymes=[[32,4,6],[46,3,0],[23,4,15],[39,4,15]];
+ let w,h,dpr,scale,angle,mesh=[];
+ function color(rgb,k){return 'rgb('+rgb.map(c=>Math.round(Math.min(255,c*k))).join(',')+')';}
+ function project(p){
+  const a=-.12+angle,x=p[0]*cos(a)-p[2]*sin(a),z=p[0]*sin(a)+p[2]*cos(a);
+  const y=-.855*p[1]+.519*z,lean=-.115;
+  return [w*.5+scale*(x*cos(lean)-y*sin(lean)),h*.505+scale*(x*sin(lean)+y*cos(lean)),.519*p[1]+.855*z];
+ }
+ function path(c,ps,fill,stroke,sw){
+  c.beginPath();ps.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));
+  c.closePath();if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=sw;c.stroke();}
+ }
+ function face(ps,ink,thin=true){const pts=ps.map(project);mesh.push([pts.reduce((n,p)=>n+p[2],0)/pts.length,pts,ink,thin]);}
+ function shell(t,f,r){
+  const e=-Math.PI/2+f*(Math.PI/2+.19-.33*sin(t)),v=cos(e),ripple=1+.023*sin(3*t)+.012*cos(5*t);
+  return [r*75*v*cos(t)*ripple,r*(29*sin(e)+1.6*cos(t)*v),r*33*v*sin(t)*ripple];
+ }
+ function disc(x,y,z,r,levels,seed){
+  const count=36;
+  function point(t,k,dy,rad){
+   const v=r*(1+.041*sin(3*t+.8*seed)+.024*cos(2*t+k*.19))*(1-.012*Math.abs(k-levels*.5));
+   return [x+v*rad*cos(t)+.20*sin(k*.6+seed),y+1.35*k+dy+.23*sin(t+seed)+.13*cos(3*t+k*.22),z+.86*v*rad*sin(t)];
+  }
+  for(let k=0;k<levels;k++){
+   for(let i=0;i<count;i++){
+    const a=tau*i/count,b=tau*(i+1)/count,l=.87-.15*cos(a)+.08*sin(a)+.02*sin(k+seed);
+    face([point(a,k,-.50,.96),point(b,k,-.50,.96),point(b,k,.02,1),point(a,k,.02,1)],color([59,100,76],l));
+    face([point(a,k,.02,1),point(b,k,.02,1),point(b,k,.49,.95),point(a,k,.49,.95)],color([139,164,102],l));
+   }
+   if(k===levels-1){
+    const topInk=back.createLinearGradient(...project(point(2.9,k,.49,.94)).slice(0,2),...project(point(-.24,k,.49,.94)).slice(0,2));
+    topInk.addColorStop(0,'#b5c693');topInk.addColorStop(.48,'#91ad76');topInk.addColorStop(1,'#6d905b');
+    face(Array.from({length:count},(_,i)=>point(tau*i/count,k,.49,.95)),topInk,false);
+    for(let j=0;j<44;j++){
+     const a=2.4*j+seed,rr=.88*Math.sqrt((j+.5)/44),p=point(a,k,.54,rr);
+     face(Array.from({length:7},(_,m)=>[p[0]+.33*cos(tau*m/7),p[1]+.05,p[2]+.26*sin(tau*m/7)]),j%3?'#7c985e':'#a4b97a',false);
+    }
+   }
+  }
+ }
+ function bake(){
+  mesh=[];back.setTransform(dpr,0,0,dpr,0,0);back.fillStyle='#f2f3ed';back.fillRect(0,0,w,h);
+  back.save();back.translate(w*.51,h*.505+scale*24);back.rotate(-.075);back.scale(scale*68,scale*10);
+  const shadow=back.createRadialGradient(0,0,0,0,0,1);shadow.addColorStop(0,'rgba(49,62,43,.22)');shadow.addColorStop(1,'rgba(49,62,43,0)');
+  back.fillStyle=shadow;back.fillRect(-1,-1,2,2);back.restore();
+  const n=84,bands=14;
+  for(let i=0;i<n;i++){
+   const a=tau*i/n,b=tau*(i+1)/n,m=(a+b)/2;
+   for(const r of [1,.968])for(let j=0;j<bands;j++){
+    const v=(j+.5)/bands,l=.78+.17*v-.11*cos(m)+.04*sin(m)+.016*sin(11*m+v*7);
+    face([shell(a,j/bands,r),shell(b,j/bands,r),shell(b,(j+1)/bands,r),shell(a,(j+1)/bands,r)],color(r===1?[123,151,99]:[176,192,153],l));
+   }
+   for(const s of [[1,.992,[90,114,77]],[.992,.979,[227,231,204]],[.979,.965,[96,127,82]]]){
+    face([shell(a,1,s[0]),shell(b,1,s[0]),shell(b,1,s[1]),shell(a,1,s[1])],color(s[2],1-.05*cos(m)));
+   }
+  }
+  const floor=(t,r)=>[68*r*cos(t),-7.6-1.3*r*sin(t),29*r*sin(t)];
+  for(let i=0;i<n;i++){const a=tau*i/n,b=tau*(i+1)/n;
+   for(let j=0;j<4;j++)face([floor(a,j/4),floor(b,j/4),floor(b,(j+1)/4),floor(a,(j+1)/4)],color([195,209,166],1+.017*cos(a)-.048*(j/4)**2));
+  }
+  for(let j=0;j<460;j++){
+   const t=j*2.39996,rr=.92*Math.sqrt((j+.5)/460),p=floor(t,rr);p[1]+=.15;const r=.12+.13*(.5+.5*sin(j*7));
+   face([[p[0]-r,p[1],p[2]],[p[0],p[1],p[2]+r],[p[0]+r,p[1],p[2]],[p[0],p[1],p[2]-r]],'#acbd99',false);
+  }
+  // Diffuse contact shading beneath the grana sits on the stroma cut plane.
+  for(const g of grana){const [gx,gz,rad]=g;
+   for(let ring=0;ring<4;ring++){const radius=rad*(1.17-ring*.18);
+    const pts=Array.from({length:26},(_,j)=>{const a=tau*j/26,x=gx+1.1+radius*cos(a),z=gz+1+radius*.84*sin(a);return [x,-7.43-1.3*z/29+ring*.016,z];});
+    face(pts,'rgba(54,86,48,.055)',false);}
+  }
+  for(const [a,b,y] of [[0,1,.2],[0,4,-2],[1,2,1],[2,3,-.5],[2,5,.5],[4,5,1]]){
+   const p=grana[a],q=grana[b],dx=q[0]-p[0],dz=q[1]-p[1],len=Math.hypot(dx,dz);
+   const strip=(t,s)=>[p[0]+t*dx-s*dz/len,y+1.1*sin(t*Math.PI)+.28*s,p[1]+t*dz+s*dx/len];
+   for(let i=0;i<12;i++)face([strip(i/12,-1.15),strip((i+1)/12,-1.15),strip((i+1)/12,1.15),strip(i/12,1.15)],color([120,150,100],.98+.06*cos(i/12*Math.PI)));
+  }
+  grana.forEach((g,i)=>disc(g[0],-3.2,g[1],g[2],g[3],i));
+  mesh.sort((a,b)=>a[0]-b[0]);for(const [,p,c,seal] of mesh)path(back,p,c,seal?c:null,.43);mesh=[];
+ }
+ function segment(a,b,col,line){
+  const p=project(a),q=project(b);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.strokeStyle=col;ctx.lineWidth=line;ctx.stroke();
+ }
+ function dot(p,r,col){const k=project(p);ctx.beginPath();ctx.arc(k[0],k[1],r,0,tau);ctx.fillStyle=col;ctx.fill();}
+ function protein(q,index,v){
+  const unfold=Math.max(0,Math.min(1,(1-v.active)*enzymes.length-index));
+  function node(i,side){
+   const t=i/40,a=tau*(t*2.48+.15*index),b=tau*(t*1.24);
+   const f=[2.65*cos(a)+.82*sin(b),1.75*sin(a)+1.10*cos(b),2.1*sin(b)+1.35*cos(a*.7)];
+   const o=[(t-.5)*12,.72*sin(b*1.7),1.40*sin(b*1.6)];
+   const n=f.map((s,k)=>q[k]+s*(1-unfold)+o[k]*unfold);
+   n[0]+=.18*side*sin(a);n[1]+=.65*side*cos(a);n[2]+=.65*side*sin(a);return n;
+  }
+  const strips=[];
+  for(let i=0;i<40;i++){
+   const p=[node(i,-1),node(i+1,-1),node(i+1,1),node(i,1)].map(project),base=[61+58*unfold,97-8*unfold,114-35*unfold];
+   strips.push([p.reduce((s,k)=>s+k[2],0),p,color(base,.94+.18*sin(tau*i/18))]);
+  }
+  strips.sort((a,b)=>a[0]-b[0]);for(const [,p,c] of strips)path(ctx,p,c,c,.36);
+ }
+ function mark(text,xFrac,yFrac,anchor,right){
+  const pt=project(anchor),x=w*xFrac,y=h*yFrac,f=w<420?11.5:13,offset=right?-1:1;
+  ctx.font='500 '+f+'px system-ui,"Microsoft JhengHei",sans-serif';ctx.textAlign=right?'right':'left';ctx.textBaseline='middle';
+  const tx=x+offset*(ctx.measureText(text).width+6);
+  ctx.beginPath();ctx.moveTo(tx,y);ctx.lineTo(tx+offset*7,y);ctx.lineTo(pt[0],pt[1]);ctx.strokeStyle='#778574';ctx.lineWidth=.85;ctx.stroke();
+  ctx.beginPath();ctx.arc(pt[0],pt[1],2,0,tau);ctx.fillStyle='#56664f';ctx.fill();ctx.fillStyle='#35483b';ctx.fillText(text,x,y);
+ }
+ return function(v){
+  const box=canvas.getBoundingClientRect(),nw=Math.round(box.width),nh=Math.round(box.height),d=Math.min(window.devicePixelRatio||1,2);
+  if(!nw||!nh)return;
+  if(nw!==w||nh!==h||d!==dpr||v.angle!==angle){w=nw;h=nh;dpr=d;angle=v.angle;scale=Math.min(w/170,h/81);canvas.width=plate.width=Math.round(w*dpr);canvas.height=plate.height=Math.round(h*dpr);bake();}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.drawImage(plate,0,0,w,h);ctx.lineCap='round';
+  for(let i=0;i<Math.ceil(v.light/10);i++){
+   const g=grana[(i*5)%grana.length],t=(v.lightPhase+i*.618)%1,lift=1-t;
+   const p=[g[0]-(16+i%3*3)*lift,-2+1.35*g[3]+24*lift,g[1]-4*lift];
+   segment([p[0]-2.5,p[1]+3.7,p[2]-.6],p,'#ab742f',Math.max(.95,scale*.38));
+  }
+  for(let i=0;i<Math.ceil(v.lightFlux*5);i++){
+   const g=grana[(2*i+1)%grana.length],d=enzymes[i%enzymes.length],t=(v.lightPhase*.67+i*.618)%1;
+   dot([g[0]+(d[0]-g[0])*t,5.4+4*sin(t*Math.PI),g[1]+(d[2]-g[1])*t],Math.max(.9,scale*.49),'#387975');
+  }
+  for(let i=0;i<Math.ceil(v.co2/13);i++){
+   const t=v.thermalPhase*.3+i*2.4,p=[31+9*cos(i*2.1)+1.1*sin(t),6+3*sin(i*1.2)+.5*cos(t),1+8*sin(i*2.1)];
+   const u=v.rate>0?(v.cyclePhase+i*.618)%1:0,target=enzymes[i%enzymes.length];
+   for(let j=0;j<3;j++)p[j]+=(target[j]-p[j])*u;
+   segment([p[0]-.65,p[1],p[2]],[p[0]+.65,p[1],p[2]],'#63797a',Math.max(.85,scale*.32));
+  }
+  if(v.lightFlux>0)for(let i=0;i<Math.ceil(v.lightFlux*grana.length);i++){
+   const g=grana[i],phase=tau*(v.lightPhase+i*.38),edge=a=>[g[0]+.82*g[2]*cos(a),-2.6+1.35*(g[3]-1),g[1]+.68*g[2]*sin(a)];
+   for(let j=0;j<4;j++)segment(edge(phase+j*.12),edge(phase+(j+1)*.12),'#c3c577',Math.max(1,scale*.49));
+  }
+  enzymes.forEach((p,i)=>protein(p,i,v));
+  if(v.rate>0){const ang=tau*v.cyclePhase;dot([35+8*cos(ang),6.8,7+6*sin(ang)],Math.max(.85,scale*.5),'#426380');}
+  for(let i=0;i<Math.ceil(v.rate/28);i++){
+   const t=(v.cyclePhase+i*.617)%1,p=[38+t*14,5.5+sin(t*Math.PI)*3,7+t*5];
+   path(ctx,[[0,1.1],[-1,-.7],[1,-.7]].map(k=>project([p[0]+k[0],p[1]+k[1],p[2]])),'#415e6f',null,0);
+  }
+  mark('基粒',.048,.12,[-43,4.5,-2],false);mark('基質中的酶',.952,.12,enzymes[1],true);
+  mark('雙層膜',.048,.88,shell(2.31,1,.984),false);mark('基質',.952,.88,[52,-6,10],true);
+ };
+}
+/* Axis interval selection adapted from d3-array 3.2.4, src/ticks.js.
+Copyright 2010-2023 Mike Bostock
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE. */
+function timeAxis(t){const raw=Math.max(12,t)/4,power=10**Math.floor(Math.log10(raw)),ratio=raw/power;
+ const step=power*(ratio>=Math.sqrt(50)?10:ratio>=Math.sqrt(10)?5:ratio>=Math.sqrt(2)?2:1);
+ return [Math.ceil(Math.max(12,t)/step)*step,step];
+}
+function paintChart(svg,mode,s,history){
+ const names={light:'光強度（相對值）',co2:'CO₂ 濃度（相對值）',temp:'溫度（°C）',time:'實驗時間（秒）'};
+ const w=Math.max(264,Math.round(svg.getBoundingClientRect().width||560)),h=Math.round(svg.getBoundingClientRect().height)||215;
+ const l=38,r=w-15,top=24,bottom=h-48,isTime=mode==='time',a=timeAxis(s.time);
+ const max=isTime?a[0]:mode==='temp'?50:100,step=isTime?a[1]:max/4;
+ const X=x=>l+(r-l)*x/max,Y=y=>bottom-(bottom-top)*y/100,actual=derive(s).rate;
+ const full=derive({...s,active:1}).rate,xnow=isTime?s.time:s[mode];
+ const note=isTime?'本次暴露歷史 · 綠實線為相對速率，灰虛線為仍具活性的酶（%）。':'完整系統（酶未變性）的瞬時示意 · 其餘兩項條件維持目前設定。';
+ const summary=isTime?(history.length?'最後紀錄 '+history[history.length-1].t.toFixed(1)+' 秒，速率 '+history[history.length-1].r.toFixed(1)+'，活性酶 '+history[history.length-1].a.toFixed(1)+'%。'+(!s.running?' 目前預覽速率 '+actual.toFixed(1)+'。':''):'按「開始」記錄時間，拖動滑桿可先預覽。'):
+ '空心圓為完整系統 '+full.toFixed(1)+'，實心菱形為本次系統 '+actual.toFixed(1)+'。';
+ const axisText=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="#54645b" font-size="12">'+t+'</text>';
+ let out='<title id="plotTitle">'+names[mode]+'與相對光合速率</title><desc id="plotDesc">'+note+summary+'</desc>';
+ for(const y of [0,25,50,75,100])out+='<path d="M'+l+' '+Y(y)+'H'+r+'" stroke="#d9e0d9" stroke-width="1"/>'+axisText(l-7,Y(y)+4,y,'end');
+ for(let tick=0;tick<=max+1e-6;tick+=step){const x=X(tick);out+='<path d="M'+x+' '+bottom+'v4" stroke="#9aaba0"/>'+axisText(x,bottom+19,Number(tick.toFixed(1)));}
+ out+=axisText(l,13,isTime?'速率（任意單位）／活性酶（%）':'相對光合速率（任意單位）','start')+axisText((r+l)/2,h-5,names[mode]);
+ const path=(points,color,dash='')=>'<path d="'+points.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(2)+' '+Y(y).toFixed(2)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+(dash?1.7:2.8)+'" stroke-linejoin="round" stroke-linecap="round" '+(dash?'stroke-dasharray="5 4"':'')+'/>';
+ const circle=(x,y,color,size)=>'<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+size+'" fill="#fff" stroke="'+color+'" stroke-width="2"/>';
+ if(isTime){
+  // Keep every saved record; reduce only the displayed vertices in a dense pixel column.
+  let visible=history;
+  if(history.length>(r-l)*4){const buckets=new Map();for(const p of history){const key=Math.floor(X(p.t)),g=buckets.get(key);if(g){g.last=p;if(p.r<g.low.r)g.low=p;if(p.r>g.high.r)g.high=p;}else buckets.set(key,{first:p,last:p,low:p,high:p});}
+   visible=[];for(const g of buckets.values())visible.push(...Array.from(new Set([g.first,g.low,g.high,g.last])).sort((a,b)=>a.seq-b.seq));}
+  if(visible.length){out+=path(visible.map(p=>[p.t,p.r]),'#196449');out+=path(visible.map(p=>[p.t,p.a]),'#5c6660',true);
+   const p=visible[visible.length-1];out+=circle(p.t,p.r,'#196449',3);}
+ }else{
+  const data=[];for(let i=0;i<=100;i++){const x=max*i/100;data.push([x,derive({...s,[mode]:x,active:1}).rate]);}
+  out+='<path d="M'+X(xnow)+' '+top+'V'+bottom+'" stroke="#a9b9ae" stroke-dasharray="3 4"/>';
+  out+=path(data,'#196449')+circle(xnow,full,'#196449',6);
+  const x=X(xnow),y=Y(actual);out+='<path d="M'+x+' '+(y-3.5)+'l3.5 3.5 -3.5 3.5 -3.5 -3.5z" fill="#263f54"/>';
+ }
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=out;
+ return {note,summary};
+}
+function createInquiries(root, api) {
+  const button=(id,label)=>'<button class="secondary" type="button" data-key="'+id+'">'+label+'</button>';
+  function choices(name,title,items) {
+    return '<fieldset><legend>'+title+'</legend>'+items.map((item,i)=>'<label class="choice"><input type="radio" name="'+name+'" value="'+i+'"><span>'+item+'</span></label>').join('')+'</fieldset>';
+  }
+  const result=id=>'<div class="quizFeedback" role="status" data-key="'+id+'"></div>';
+  const evidence=id=>'<div class="evidence" data-key="'+id+'"></div>';
+  const actions=markup=>'<div class="quizActions">'+markup+'</div>';
+  const pair=id=>evidence(id+'log')+actions(button(id+'set','設定下一個條件')+button(id+'save','採錄目前讀數')+button(id+'again','重新採錄此題'));
+  const questions=[
+    ['哪個因素限制碳固定？','保持 25 °C 和酶完整。甲組只提高光強度，乙組只提高 CO₂。每次先設定條件，再採錄讀數。',
+     pair('a')+'<fieldset class="deltas"><legend>用讀數支持判斷</legend><p>用每組的後值減前值，填寫速率增幅（任意單位，取一位小數）。</p><label>甲組增幅 <input data-key="deltaA" type="number" step="0.1" inputmode="decimal"></label><label>乙組增幅 <input data-key="deltaB" type="number" step="0.1" inputmode="decimal"></label></fieldset>'+choices('al','低光、高 CO₂ 時的限制因素',['光強度','二氧化碳濃度','酶已變性'])+choices('ac','高光、低 CO₂ 時的限制因素',['溫度','光強度','二氧化碳濃度'])+button('gradeA','批改第一題')+result('outA')],
+    ['回到適溫後，哪一組較能恢復？','先預測，再用兩個完整系統驗證。光和 CO₂ 都固定在 90。每組先記下 25 °C 的基線，在 5 °C 或 50 °C 持續運行八秒，最後回到 25 °C。',
+     choices('pred','回到適溫後，哪組較接近自己的基線？',['低溫組','高溫組','兩組同樣接近'])+actions(button('predict','記下預測')+button('trial','重置並開始低溫組')+button('redo','重新探究此題'))+evidence('clock')+evidence('blog')+choices('why','根據讀數，哪項解釋最合適？',['回到適溫可恢復活性酶的反應速度。高溫組已有部分酶變性。','低溫使酶永久變性，高溫影響完全可逆。','回到相同溫度，速率便一定相同。'])+button('gradeB','批改第二題')+result('outB')],
+    ['光已充足，再加 CO₂ 有甚麼作用？','使用完整系統，固定光強度 90、溫度 25 °C。記下把 CO₂ 由 80 提高至 100 前後的相對速率。',
+     pair('c')+choices('plateau','曲線趨於平台的原因',['高濃度 CO₂ 會破壞光子。','光反應供應或活性酶的處理量已有上限。','充足的光可以代替酶完成碳固定。'])+choices('repair','部分酶已變性，再加光或 CO₂ 能否恢復完整系統的最高速率？',['能，只要提供足夠光。','能，CO₂ 可修補變性的酶。','不能，仍能催化反應的酶量已減少。'])+button('gradeC','批改第三題')+result('outC')]
+  ];
+  root.innerHTML=questions.map(([title,desc,form],i)=>'<details'+(i===0?' open':'')+'><summary><span class="qnum">0'+(i+1)+'</span>'+title+'</summary><div class="qbody"><p>'+desc+'</p>'+form+'</div></details>').join('');
+  const el=id=>root.querySelector('[data-key="'+id+'"]'), on=(id,fn)=>el(id).addEventListener('click',fn);
+  const pick=name=>root.querySelector('input[name="'+name+'"]:checked')?.value, fmt=n=>Number(n).toFixed(1);
+  function say(id,message,ok) {const node=el(id);node.textContent=message;node.dataset.ok=ok==null?'':String(ok);}
+  function paired(prefix,feed,targets,names) {
+    const rows=[];
+    function show() {
+      el(prefix+'log').innerHTML=targets.map((p,i)=>'<div>'+names[i]+' · 光 '+p[0]+'／CO₂ '+p[1]+'　'+(rows[i]?'速率 '+fmt(rows[i].rate):'待採錄')+'</div>').join('');
+      el(prefix+'set').disabled=el(prefix+'save').disabled=rows.length===targets.length;
+      if(rows.length<targets.length) el(prefix+'set').textContent='設定'+names[rows.length]+'條件';
+    }
+    on(prefix+'set',()=>{const p=targets[rows.length];if(p)api.set(p[0],p[1],25);});
+    on(prefix+'save',()=>{
+      const s=api.read(), p=targets[rows.length];if(!p)return;
+      if(s.active<1-1e-8)return say(feed,'請先重置主實驗，換入完整葉綠體，再重新採錄此題。');
+      if(rows.length && rows[0].runId!==s.runId)return say(feed,'期間已重置主實驗。請按「重新採錄此題」，用同一個系統完成比較。');
+      if(s.light!==p[0]||s.co2!==p[1]||s.temp!==25)return say(feed,'目前條件與待採錄一列不同。請先設定'+names[rows.length]+'條件。');
+      rows.push({rate:s.rate,runId:s.runId});show();say(feed,'已採錄'+names[rows.length-1]+'。');
+    });
+    on(prefix+'again',()=>{rows.length=0;if(prefix==='a'){el('deltaA').value='';el('deltaB').value='';}show();say(feed,'讀數已清除，可重新採錄此題。');});show();return rows;
+  }
+  const a=paired('a','outA',[[15,90],[35,90],[90,15],[90,35]],['甲組起點','甲組提高光','乙組起點','乙組提高 CO₂']);
+  on('gradeA',()=>{
+    if(a.length<4)return say('outA','請先採錄四次，為兩個判斷各留一對讀數。');
+    if(pick('al')==null||pick('ac')==null)return say('outA','請為甲組和乙組各選一個限制因素。');
+    const answers=['deltaA','deltaB'].map(id=>String(el(id).value).trim());
+    if(answers.some(v=>v===''))return say('outA','請填寫兩組的速率增幅，用採錄的後值減去前值。');
+    const gains=[Number(fmt(a[1].rate))-Number(fmt(a[0].rate)),Number(fmt(a[3].rate))-Number(fmt(a[2].rate))];
+    if(answers.some((v,i)=>!Number.isFinite(Number(v))||Math.abs(Number(v)-gains[i])>.11))return say('outA','請再核對兩組的增幅。各組都用自己的較高條件讀數減去起點讀數，留下單一因素改變的證據。',false);
+    const ok=pick('al')==='0'&&pick('ac')==='2';say('outA',(ok?'正確。':'請再看每組只改變了哪個條件。')+'甲組只提高光，速率由 '+fmt(a[0].rate)+' 升至 '+fmt(a[1].rate)+'，原先受光反應供應限制。乙組只提高 CO₂，速率由 '+fmt(a[2].rate)+' 升至 '+fmt(a[3].rate)+'，原先缺少固碳原料。',ok);
+  });
+  const c=paired('c','outC',[[90,80],[90,100]],['較低濃度','較高濃度']);
+  on('gradeC',()=>{
+    if(c.length<2)return say('outC','請先採錄兩個 CO₂ 濃度的速率。');
+    if(pick('plateau')==null||pick('repair')==null)return say('outC','請回答平台成因及酶受損後的情況。');
+    const ok=pick('plateau')==='1'&&pick('repair')==='2';say('outC',(ok?'正確。':'請再比較底物供應與活性酶量。')+'CO₂ 由 80 增至 100，速率由 '+fmt(c[0].rate)+' 變為 '+fmt(c[1].rate)+'。此處具活性的酶已達處理上限。若光或 CO₂ 原先不足，補充後仍可加快反應，但無法修復變性的酶或恢復完整系統的最高速率。',ok);
+  });
+  let prediction=null,phase='predict',group=0,trial=null,lastTick=-1;
+  const results=[],temps=[5,50],names=['低溫組','高溫組'];
+  function controls() {
+    el('predict').disabled=phase!=='predict';
+    for(const input of root.querySelectorAll('input[name="pred"]'))input.disabled=prediction!==null;
+    el('trial').disabled=!['ready','warm'].includes(phase);
+    el('trial').textContent=phase==='warm'?'回到 25 °C 並採錄':phase==='end'?'已採錄兩組':'重置並開始'+names[group];
+  }
+  function cancel(){phase='ready';trial=null;controls();say('clock','連續處理已中斷。請重新開始'+names[group]+'；已完成的另一組讀數仍會保留。');}
+  on('predict',()=>{
+    const v=pick('pred');if(v==null)return say('outB','先選擇預測，再開始驗證。');
+    prediction=v;phase='ready';controls();say('outB','預測已記下。開始每組時會換入完整系統及清除本次主實驗時間紀錄。');
+  });
+  on('redo',()=>{
+    const prev=phase;phase='predict';if(prev==='expose'&&trial&&api.read().runId===trial.id)api.pause();
+    group=0;trial=null;prediction=null;results.length=0;say('blog','');say('clock','');say('outB','此題的讀數和預測已清除。');controls();
+  });
+  function valid(s){return s.runId===trial.id&&s.temp===temps[group]&&s.co2===90&&s.light===90;}
+  on('trial',()=>{
+    if(phase==='ready'){
+      phase='setup';api.reset();api.set(90,90,25);const s=api.read();trial={id:s.runId,base:s.rate,at:s.time};api.set(90,90,temps[group]);api.start();phase='expose';lastTick=-1;controls();updateEvidence();
+    }else if(phase==='warm'){
+      if(!valid(api.read())||api.read().running)return cancel();
+      phase='setup';api.set(90,90,25);const s=api.read();results.push({base:trial.base,held:trial.held,treated:trial.treated,enzyme:s.active,back:s.rate});
+      el('blog').innerHTML=results.map((r,i)=>'<div>'+names[i]+' · 初始 '+fmt(r.base)+' → '+temps[i]+' °C 暴露 '+fmt(r.held)+' 秒後 '+fmt(r.treated)+' → 回到 25 °C 後 '+fmt(r.back)+'；活性酶 '+fmt(100*r.enzyme)+'%。</div>').join('');
+      if(group===0){group=1;phase='ready';say('clock','低溫組已採錄。可換入完整系統進行高溫對照。');}
+      else{phase='end';say('clock','兩組已採錄，請依讀數選擇解釋。');}trial=null;controls();
+    }
+  });
+  function updateEvidence() {
+    if(phase!=='expose'&&phase!=='warm')return;const s=api.read();
+    if(!valid(s)||(phase==='expose'&&!s.running)||(phase==='warm'&&s.running))return cancel();
+    if(phase==='warm')return;const held=s.time-trial.at;
+    if(held>=8){trial.held=held;trial.treated=s.rate;phase='stopping';api.pause();phase='warm';controls();say('clock','已連續暴露 '+fmt(held)+' 秒，實驗已暫停。請回到 25 °C 採錄。');}
+    else if(Math.floor(held)!==lastTick){lastTick=Math.floor(held);say('clock',names[group]+'在 '+temps[group]+' °C 暴露中，還需 '+Math.ceil(8-held)+' 個實驗秒。');}
+  }
+  on('gradeB',()=>{
+    if(results.length<2)return say('outB','兩組均須連續暴露八秒，再於 25 °C 採錄。');
+    if(pick('why')==null)return say('outB','請根據讀數選擇解釋。');
+    const ok=pick('why')==='0';say('outB',(ok?'解釋正確。':'再比較回暖後兩組的活性酶比例。')+(prediction==='0'?'預測與結果相符。':'讀數與原先預測不同，可用來修正解釋。')+'低溫組回暖後速率為 '+fmt(results[0].back)+'，高溫組為 '+fmt(results[1].back)+'。低溫只減慢酶活動，高溫暴露已令部分酶變性。',ok);
+  });
+  controls();return updateEvidence;
+}
+function boot(){
+ const $=id=>document.getElementById(id),fields=['light','co2','temp'];
+ const defaults={light:42,co2:72,temp:25,active:1,time:0,running:false,lightPhase:.26,cyclePhase:.32,thermalPhase:.8};
+ const state={...defaults,runId:1},history=[];
+ let last=0,lastView=0,lastMotion=0,lastSample=0,mode='light',angle=0,raf=0,updateQuiz=()=>{},keyPlot='',serial=0;
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const drawScene=createSpecimen($('cell')),setText=(id,s)=>{const e=$(id);if(e.textContent!==s)e.textContent=s;};
+ function read(){return {...state,...derive(state)};}
+ function sample(){const d=derive(state),end=history[history.length-1];if(end&&end.t===state.time&&end.r===d.rate&&end.a===state.active*100)return;
+  history.push({seq:serial++,t:state.time,r:d.rate,a:state.active*100,light:state.light,co2:state.co2,temp:state.temp});lastSample=state.time;
+ }
+ function tick(now){if(state.running){const time=Math.max(last,now);advance(state,(time-last)/1000);last=time;if(state.time-lastSample>=.40)sample();}}
+ function scene(){drawScene({...read(),angle,...(reduce.matches?{lightPhase:.26,thermalPhase:.8,cyclePhase:.32}:{})});}
+ function refresh(force=false){
+  const d=derive(state),why=explain(state,d);
+  for(const k of fields){const node=$(k),n=state[k],val=n+(k==='temp'?' °C':'');node.value=n;node.style.setProperty('--pct',(100*n/Number(node.max))+'%');node.setAttribute('aria-valuetext',val+(k==='temp'?'':' 相對單位'));setText('v'+k,val);}
+  setText('rate',d.rate.toFixed(1));setText('active',(100*state.active).toFixed(1));setText('elapsed',state.time.toFixed(1));
+  const status=state.running?'運行中':state.time>0?'已暫停':'待開始';setText('status',status);$('status').dataset.on=String(state.running);
+  $('start').disabled=state.running;$('pause').disabled=!state.running;$('start').querySelector('span').textContent=state.time>0&&!state.running?'繼續':'開始';
+  setText('mechanismTitle',why[0]);setText('mechanismText',why[1]);setText('heatText',why[2]);$('heatText').hidden=!why[2];
+  for(const [key,cap] of [['L',d.lightCap],['C',d.carbonCap]]){$('bar'+key).style.transform='scaleX('+clamp(cap/110)+')';setText('cap'+key,cap.toFixed(0));}
+  const width=Math.round($('plot').getBoundingClientRect().width);
+  const key=[mode,width,state.light,state.co2,state.temp,state.active.toFixed(5),mode==='time'?history.length:0,state.running].join('|');
+  if(force||key!==keyPlot){const chart=paintChart($('plot'),mode,state,history);setText('chartNote',chart.note);setText('chartSummary',chart.summary);keyPlot=key;}
+  updateQuiz();
+ }
+ function frame(now){raf=0;if(!state.running)return;tick(now);
+  const due=now-lastView>=100;if(due){lastView=now;refresh();}
+  if(!state.running)return;
+  if(reduce.matches?due:now-lastMotion>=32){lastMotion=now;scene();}
+  raf=requestAnimationFrame(frame);
+ }
+ function start(){if(state.running)return;state.running=true;last=performance.now();sample();refresh(true);scene();if(!raf)raf=requestAnimationFrame(frame);}
+ function pause(){if(!state.running)return;tick(performance.now());sample();state.running=false;if(raf)cancelAnimationFrame(raf);raf=0;refresh(true);scene();}
+ function reset(){if(raf)cancelAnimationFrame(raf);raf=0;Object.assign(state,defaults,{runId:state.runId+1});history.length=0;serial=0;lastSample=0;angle=0;setCamera();refresh(true);scene();}
+ function setConditions(light,co2,temp){
+  const vals=[light,co2,temp];if(vals.every((n,i)=>n===state[fields[i]]))return;
+  if(state.running){tick(performance.now());sample();}fields.forEach((k,i)=>state[k]=clamp(Math.round(vals[i]),0,k==='temp'?50:100));
+  if(state.running)sample();refresh(true);scene();
+ }
+ function setCamera(){$('rotL').disabled=angle<=-.35;$('rotR').disabled=angle>=.35;}
+ function rotate(by){angle=clamp(Math.round((angle+by)*100)/100,-.35,.35);setCamera();scene();}
+ for(const [i,k] of fields.entries()){
+  const el=$(k);let track=false,initial=0;
+  const put=n=>{const vals=fields.map(f=>state[f]);vals[i]=n;setConditions(...vals);};
+  el.addEventListener('input',()=>put(Number(el.value)));
+  el.addEventListener('pointerdown',()=>{track=true;initial=Number(el.value);});
+  el.addEventListener('pointercancel',()=>{track=false;});
+  // A single-unit magnetic stop on release, never during tracking or keyboard changes.
+  el.addEventListener('pointerup',()=>{if(!track)return;track=false;const current=Number(el.value);
+   if(Math.abs(current-initial)<3)return;const stops=k==='temp'?[5,25,38,50]:[0,15,35,80,90,100];const mark=stops.find(n=>Math.abs(n-current)===1);if(mark!==undefined)put(mark);});
+ }
+ $('start').addEventListener('click',start);$('pause').addEventListener('click',pause);$('reset').addEventListener('click',reset);
+ $('modes').addEventListener('change',ev=>{mode=ev.target.value;refresh(true);
+  if(!reduce.matches&&$('plot').animate)$('plot').animate([{opacity:.5},{opacity:1}],{duration:220,easing:'ease-out'});});
+ $('rotL').addEventListener('click',()=>rotate(-.12));$('rotR').addEventListener('click',()=>rotate(.12));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.running)pause();});
+ const resize=()=>{refresh(true);scene();};if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe($('cell'));
+ window.addEventListener('resize',resize);
+ if(reduce.addEventListener)reduce.addEventListener('change',scene);else if(reduce.addListener)reduce.addListener(scene);
+ updateQuiz=createInquiries($('questions'),{read,set:setConditions,reset,start,pause});setCamera();refresh(true);scene();
+ return {read,set:setConditions,start,pause,reset};
+}
+boot();
+</script></body></html>

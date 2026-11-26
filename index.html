@@ -16,6 +16,90 @@ header{border-bottom:1px solid var(--line);background:#fbfcfa}.top{min-height:60
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:420px){.top{gap:6px}.brand{gap:5px;font-size:14px}.brand svg{width:26px;height:26px}.top nav{gap:9px}.top nav a{font-size:12px}}.seg label,.seg span{min-height:44px}.choice:has(input:checked){color:var(--accent)}.chart svg{overflow:visible}
 .deltas label{min-height:44px;display:inline-flex;align-items:center;gap:8px;margin-right:16px;margin-bottom:4px}.deltas input{width:7em;height:44px;border:1px solid #a6b3a9;border-radius:8px;padding:6px 10px;background:white;color:var(--ink);font-variant-numeric:tabular-nums}
+
+.chartHead{align-items:center}
+/* The chart selector is one optical surface. The labels stay sharp above the lens. */
+#modes{
+ --choice:1;--lens-x:calc(var(--choice) * 100%);--lens-align:calc(var(--choice) * 100% / 3);
+ --glass-field:linear-gradient(112deg,#eaf1ec 0%,#c9dcd1 25%,#e8eee6 53%,#d2e2d8 78%,#e9efe9 100%);
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));isolation:isolate;
+ position:relative;align-items:center;width:min(100%,23rem);min-width:0;max-width:100%;margin:0;
+ padding:4px;border:1px solid #a2b9aa;border-radius:28px;background:var(--glass-field);
+ box-shadow:inset 0 1px 2px #69897636,inset 0 -1px 0 #ffffffd9,0 1px 0 #fff;
+ touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+#modes label{z-index:1;min-width:0;font-size:clamp(12px,1.5vw,14px);touch-action:pan-y pinch-zoom;transform:none}
+#modes label span{
+ min-height:44px;width:100%;padding:0 3px;border-radius:24px;background:transparent;
+ color:#304e41;box-shadow:none;transition:color 180ms,transform 180ms var(--ease);
+}
+#modes input:checked+span{background:transparent;box-shadow:none;color:#123f2e;font-weight:700}
+#modes label:active span{transform:scale(.96)}
+#modes input:focus-visible+span{outline:2px solid #145943;outline-offset:-4px}
+.mode-lens{
+ position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);
+ pointer-events:none;transform:translateX(var(--lens-x));
+ transition:transform 245ms cubic-bezier(.2,.78,.23,1);
+}
+.mode-lens::before{
+ content:"";position:absolute;inset:0;border-radius:24px;border:1px solid #ffffffee;
+ background:linear-gradient(156deg,#ffffffdf 1%,#ffffff99 28%,#eff8f0a8 57%,#ffffffda 93%),
+            var(--glass-field);
+ background-size:100% 100%,355% 155%;background-position:center,var(--lens-align) 54%;
+ box-shadow:0 2px 4px #264e3833,0 0 0 .75px #6582727a,inset 0 1px 2px #fff,inset 0 -2px 2px #86a69470;
+ transition:transform 205ms cubic-bezier(.22,.8,.3,1);
+}
+@supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+ #modes{background:linear-gradient(112deg,#e3eee5d9,#c1d8cbdc 28%,#e0e9ddce 59%,#cedfd3e6);
+  -webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15)}
+ .mode-lens::before{background:linear-gradient(153deg,#fffffff2,#ffffffa6 32%,#f2faf273 64%,#ffffffe8);
+  -webkit-backdrop-filter:blur(4px) saturate(1.25);backdrop-filter:blur(4px) saturate(1.25)}
+}
+.mode-lens::after{
+ content:"";position:absolute;inset:2px 10% auto;height:34%;border-radius:100%;
+ background:linear-gradient(176deg,#fff9,transparent 72%);pointer-events:none;
+}
+#modes[data-press] .mode-lens::before{transform:scale(1.035,.94)}
+#modes[data-drag] .mode-lens{transition:none}
+#modes[data-drag] label{cursor:grabbing}
+@media(max-width:680px){#modes{width:100%}}
+.actions button:not(.reset),.tools button{border-radius:22px}
+.actions .primary:enabled{
+ background:linear-gradient(165deg,#397b61,#1d624a 55%,#18533e);border-color:#225e47;
+ box-shadow:inset 0 1px 0 #ffffff40,0 1px 2px #233b2f26;
+}
+.actions #pause:enabled,.tools{
+ background:linear-gradient(158deg,#ffffffdf,#e4eee6b0 72%,#f5f8f1e8);
+ border:1px solid #b1c4b5;box-shadow:inset 0 1px 0 #fff,0 1px 3px #23432f1c;
+}
+.tools{gap:1px;border-radius:25px;padding:1px}
+.tools button:enabled:hover{background:#e0ebe1}
+.tools button:disabled{background:transparent}
+.actions button:enabled:active,.tools button:enabled:active,.inquiries button:enabled:active{transform:scale(.96)}
+input[type=range]{--handle-fill:linear-gradient(150deg,#fff 6%,#f7fbf6 41%,#d4e4d9 77%,#fff 100%);--handle-shadow:inset 0 1px 1px #fff,0 1px 3px #27473544}
+input[type=range]::-webkit-slider-thumb{width:30px;height:24px;border-radius:16px;background:var(--handle-fill);box-shadow:var(--handle-shadow)}
+input[type=range]::-moz-range-thumb{width:28px;height:22px;border-radius:16px;background:var(--handle-fill);box-shadow:var(--handle-shadow);transition:transform .17s var(--ease)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.10,.97)}
+input[type=range]:active::-moz-range-thumb{transform:scale(1.10,.97)}
+@media(prefers-reduced-motion:reduce){
+ #modes label:active span,#modes[data-press] .mode-lens::before,button:enabled:active{transform:none!important}
+ input[type=range]:active::-webkit-slider-thumb{transform:none;transition:none}
+ input[type=range]:active::-moz-range-thumb{transform:none;transition:none}
+}
+@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){
+ #modes,.mode-lens::before{-webkit-backdrop-filter:none;backdrop-filter:none}
+ #modes{background:#e6eee8;border-color:#51695b}
+ .mode-lens::before{background:#fff;border:2px solid #395f49;box-shadow:none}
+ .mode-lens::after{display:none}
+}
+@media(forced-colors:active){
+ #modes,.tools{background:Canvas;border:1px solid ButtonText;box-shadow:none}
+ #modes .mode-lens{display:none}
+ #modes input:checked+span{background:Highlight;color:HighlightText;outline:1px solid Highlight;outline-offset:-2px;forced-color-adjust:none}
+ #modes input:focus-visible+span{outline:2px dashed ButtonText;outline-offset:1px}
+ .actions button:not(.reset){background:ButtonFace;box-shadow:none}
+}
+
 </style></head>
 <body><a class="skip" href="#experiment">跳至實驗控制</a>
 <header><div class="top wrap"><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9c0-2 4.2-4.3 9.5-5.1 4.7-.7 9.1.3 9.5 2.4.4 2.2-3.8 4.8-9 5.8-5.3 1-10 .1-10-3.1Z"/><path d="M3 12.3c.4 2.4 5.1 3 10.1 2s8.3-3 8.4-5.2M3.4 15.6c.6 2.4 5.3 3 10 2s7.9-3 8-5.1"/></svg>葉肉細胞實驗室</div><nav aria-label="頁內導覽"><a href="#experiment">實驗台</a><a href="#inquiries">探究題</a><a href="#model">模型說明</a></nav></div></header>
@@ -29,7 +113,7 @@ header{border-bottom:1px solid var(--line);background:#fbfcfa}.top{min-height:60
 <div class="plateKey" aria-label="模型圖例"><span><i class="swatch" style="--swatch:#a57930"></i>入射光</span><span><i class="swatch" style="--swatch:#248578"></i>ATP／NADPH</span><span><i class="swatch" style="--swatch:#626e6b"></i>CO₂</span><span><i class="swatch" style="--swatch:#345771"></i>三碳糖磷酸</span></div>
 <figcaption class="figNote">藍色摺疊帶代表基質中的酶；受熱變性後逐步展開並轉褐。構形、粒子大小及數目均為教學示意。</figcaption>
 <dl class="numbers"><div><dt>相對光合速率</dt><dd><span id="rate">—</span><small>任意單位</small></dd></div><div><dt>仍具活性的酶</dt><dd><span id="active">100.0</span><small>%</small></dd></div><div><dt>實驗時間</dt><dd><span id="elapsed">0.0</span><small>秒</small></dd></div></dl></figure></section>
-<section class="observation" aria-label="圖表與機制"><div class="chart"><div class="chartHead"><h2>速率曲線</h2><fieldset class="seg" id="modes"><legend class="sr">選擇速率圖表</legend><label><input type="radio" name="mode" value="time" ><span>時間紀錄</span></label><label><input type="radio" name="mode" value="light" checked><span>光強度</span></label><label><input type="radio" name="mode" value="co2" ><span>CO₂</span></label><label><input type="radio" name="mode" value="temp" ><span>溫度</span></label></fieldset></div><p id="chartNote"></p><svg id="plot" role="img" aria-labelledby="plotTitle plotDesc"></svg><p class="summary" id="chartSummary"></p></div>
+<section class="observation" aria-label="圖表與機制"><div class="chart"><div class="chartHead"><h2>速率曲線</h2><fieldset class="seg" id="modes"><legend class="sr">選擇速率圖表</legend><i class="mode-lens" aria-hidden="true"></i><label><input type="radio" name="mode" value="time" ><span>時間紀錄</span></label><label><input type="radio" name="mode" value="light" checked><span>光強度</span></label><label><input type="radio" name="mode" value="co2" ><span>CO₂</span></label><label><input type="radio" name="mode" value="temp" ><span>溫度</span></label></fieldset></div><p id="chartNote"></p><svg id="plot" role="img" aria-labelledby="plotTitle plotDesc"></svg><p class="summary" id="chartSummary"></p></div>
 <div class="mechanism"><h2>此刻的限制因素</h2><h3 id="mechanismTitle"></h3><p id="mechanismText"></p><p id="heatText" class="extra"></p><div class="probe" aria-label="兩個階段可支持的速率上限（任意單位）"><div><span>光反應供應</span><i><b id="barL"></b></i><em id="capL"></em></div><div><span>基質固碳能力</span><i><b id="barC"></b></i><em id="capC"></em></div></div></div></section>
 <section id="inquiries" class="inquiries"><h2>探究題</h2><p class="sectionLead">每組只改一個因素，再用自己的讀數作答。重置實驗可換入完整葉綠體，已記下的探究讀數會保留至重新載入頁面。</p><div id="questions"></div></section>
 <section class="notes" id="model"><details><summary>模型假設與生物學依據</summary><div class="inside"><ul>
@@ -368,6 +452,93 @@ function createInquiries(root, api) {
   });
   controls();return updateEvidence;
 }
+function bindChartSelector(group, reducedMotion, onMode) {
+ const radios = Array.from(group.querySelectorAll('input[name="mode"]'));
+ const selected = () => radios.findIndex(input => input.checked);
+ let gesture = null;
+ let ignoreClick = false;
+ function paint(position) {
+  group.style.setProperty('--lens-x', (position * 100) + '%');
+  group.style.setProperty('--lens-align', (position * 100 / (radios.length - 1)) + '%');
+ }
+ function select(index) {
+  const input = radios[index];
+  if (input.checked) return;
+  input.checked = true;
+  input.dispatchEvent(new Event('input', {bubbles:true}));
+  input.dispatchEvent(new Event('change', {bubbles:true}));
+ }
+ function track(clientX) {
+  const first = radios[0].parentElement.getBoundingClientRect();
+  const last = radios[radios.length-1].parentElement.getBoundingClientRect();
+  const spacing = (last.left + last.width/2 - first.left - first.width/2) / (radios.length-1);
+  if (spacing <= 0) return;
+  const position = Math.max(0, Math.min(radios.length-1, (clientX-first.left-first.width/2)/spacing));
+  const index = Math.round(position);
+  select(index);
+  paint(reducedMotion.matches ? index : position);
+ }
+ function end(cancelled) {
+  if (!gesture) return;
+  const current = gesture;
+  gesture = null;
+  group.removeAttribute('data-press');
+  group.removeAttribute('data-drag');
+  if (cancelled && current.dragging) select(current.original);
+  if (current.dragging && !cancelled) radios[selected()].focus({preventScroll:true});
+  ignoreClick = current.dragging || cancelled;
+  paint(selected());
+  if (group.hasPointerCapture(current.id)) group.releasePointerCapture(current.id);
+ }
+ group.addEventListener('change', event => {
+  if (!radios.includes(event.target)) return;
+  if (!gesture?.dragging) paint(selected());
+  onMode(event.target.value, Boolean(gesture?.dragging));
+ });
+ group.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0 || gesture) return;
+  ignoreClick = false;
+  gesture = {id:event.pointerId,x:event.clientX,y:event.clientY,original:selected(),dragging:false};
+  group.setAttribute('data-press','');
+ });
+ window.addEventListener('pointermove', event => {
+  if (!gesture || gesture.id !== event.pointerId) return;
+  if (!gesture.dragging) {
+   const dx = Math.abs(event.clientX-gesture.x), dy = Math.abs(event.clientY-gesture.y);
+   if (dy >= 7 && dy > dx) { end(true); return; }
+   if (dx < 6 || dx <= dy) return;
+   gesture.dragging = true;
+   group.setAttribute('data-drag','');
+   group.setPointerCapture(event.pointerId);
+  }
+  track(event.clientX);
+ });
+ window.addEventListener('pointerup', event => {
+  if (!gesture || gesture.id !== event.pointerId) return;
+  if (gesture.dragging) track(event.clientX);
+  end(false);
+ });
+ window.addEventListener('pointercancel', event => {if (gesture?.id === event.pointerId) end(true);});
+ group.addEventListener('lostpointercapture', event => {if (event.target===group && gesture?.id===event.pointerId) end(true);});
+ window.addEventListener('blur', () => end(true));
+ group.addEventListener('click', event => {
+  // A browser may synthesize a label click after pointerup. Keep the drag's final selection.
+  if (!ignoreClick || event.detail === 0) return;
+  ignoreClick = false;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+ }, true);
+ group.addEventListener('keydown', event => {
+  // The browser handles arrow keys on the native radio group.
+  if (event.key !== 'Home' && event.key !== 'End') return;
+  event.preventDefault();
+  const index = event.key === 'Home' ? 0 : radios.length-1;
+  select(index);
+  radios[index].focus({preventScroll:true});
+ });
+ paint(selected());
+}
+
 function boot(){
  const $=id=>document.getElementById(id),fields=['light','co2','temp'];
  const defaults={light:42,co2:72,temp:25,active:1,time:0,running:false,lightPhase:.26,cyclePhase:.32,thermalPhase:.8};
@@ -421,8 +592,15 @@ function boot(){
    if(Math.abs(current-initial)<3)return;const stops=k==='temp'?[5,25,38,50]:[0,15,35,80,90,100];const mark=stops.find(n=>Math.abs(n-current)===1);if(mark!==undefined)put(mark);});
  }
  $('start').addEventListener('click',start);$('pause').addEventListener('click',pause);$('reset').addEventListener('click',reset);
- $('modes').addEventListener('change',ev=>{mode=ev.target.value;refresh(true);
-  if(!reduce.matches&&$('plot').animate)$('plot').animate([{opacity:.5},{opacity:1}],{duration:220,easing:'ease-out'});});
+ let chartFade;
+ bindChartSelector($('modes'),reduce,(value,dragging)=>{
+  mode=value;
+  chartFade?.cancel();
+  refresh(true);
+  if(!dragging&&!reduce.matches&&$('plot').animate){
+   chartFade=$('plot').animate([{opacity:.75},{opacity:1}],{duration:220,easing:'ease-out'});
+  }
+ });
  $('rotL').addEventListener('click',()=>rotate(-.12));$('rotR').addEventListener('click',()=>rotate(.12));
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.running)pause();});
  const resize=()=>{refresh(true);scene();};if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe($('cell'));
